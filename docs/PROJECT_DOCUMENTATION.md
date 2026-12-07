@@ -1,0 +1,73 @@
+# PulseTrace — API Reliability & Incident Intelligence
+
+> Independent project handoff. Captured from the local demo on 7 December 2026. This document describes implemented behavior and calls out known limitations; it is not a claim of production certification.
+
+## Purpose
+
+PulseTrace monitors HTTP(S) endpoints, keeps health and latency observations, flags abnormal behavior, groups related signals into incidents, and gives operators an evidence-linked timeline and investigation summary. React + TypeScript is the operator console; FastAPI exposes the API; PostgreSQL stores application state; Redis and Celery run scheduled checks and background processing.
+
+## Architecture and data flow
+
+```text
+Browser (React/TypeScript) → FastAPI → PostgreSQL
+                                  ├→ Redis queue → Celery worker / scheduler
+                                  └→ incident and investigation engine
+```
+
+1. An authenticated operator registers a service URL and environment.
+2. The API validates the target and persists the service under the signed-in owner.
+3. Manual checks or scheduled Celery jobs issue bounded HTTP requests and persist status, latency, and check time.
+4. Metric history is evaluated against configured alert thresholds and a rolling latency baseline.
+5. Signals are fingerprinted and grouped into incidents; lifecycle changes append timeline events.
+6. The UI displays service status, availability, latency, alerts, incidents, timeline, and investigation evidence.
+
+## Implemented capabilities
+
+- JWT sign-in/registration and user-scoped service records.
+- HTTP(S) health checks with request timeout, no redirects, and checks against unsafe local/private destinations.
+- Scheduled worker checks with retries, database/Redis/API readiness probes, and health-ordered Compose startup.
+- Availability, response latency, status codes, and error-rate telemetry.
+- Rolling latency anomaly detection; the current detector requires at least five previous successful observations and uses a conservative baseline threshold.
+- Configurable metric alert rules with persisted alert events and cooldown windows.
+- Incident grouping by service/signal fingerprint, acknowledgment/resolution lifecycle, and append-only timeline events.
+- Deterministic investigation report, with an optional OpenAI analysis boundary when configured; provider failure falls back to local evidence.
+- Frontend API timeouts and a reload recovery boundary for unexpected render errors.
+
+## Local run and verification
+
+1. Install Docker Desktop and Compose.
+2. Copy `.env.example` to `.env`; set a unique `JWT_SECRET` (at least 32 characters) and review all credentials.
+3. Run `docker compose up --build` from this repository.
+4. Open `http://localhost:5173`; API docs are at `http://localhost:8000/docs`.
+5. The seeded demo login is `operator@example.com` / `PulseTrace-Demo-2026!`. This is demo-only; replace or disable it before deployment.
+6. Run backend checks with `cd backend; python -m pytest`; build frontend with `cd frontend; npm ci; npm run build`.
+
+## Configuration and operations
+
+Use `.env.example` as the configuration inventory. Do not commit `.env`, tokens, production endpoints, or private telemetry. Compose uses PostgreSQL and Redis health checks before dependent API/worker startup and applies Alembic migrations. For a multi-replica deployment, run migrations once as a release step and set `RUN_MIGRATIONS=false` on API replicas. Use managed PostgreSQL/Redis, TLS termination, restrictive CORS, backups, monitoring of the monitoring service, and a secret manager.
+
+## Security and reliability boundaries
+
+The URL guard reduces SSRF risk by accepting HTTP(S), rejecting embedded credentials, resolving addresses, and rejecting private/local targets. Network-level egress controls remain necessary because DNS can change after validation. The demo default credentials are public in this repository and must never be treated as production credentials. No software can promise zero crashes; this build uses bounded timeouts, dependency health checks, worker retries, database persistence, and user-facing recovery states to reduce failure impact. Alert events are stored; email/webhook delivery is not implemented. The investigation output is diagnostic assistance, not proof of root cause.
+
+## Captured demo result and known UI issue
+
+The local dashboard showed one monitored endpoint, 100% observed availability, approximately 929 ms average response time, 42 checks, and no active incidents at capture time. The dashboard also rendered a visible `[object Object]` warning banner. This is a UI defect in the current build and should be fixed before presenting the screen as release-ready. The response-time panel indicated that it needs another health check to populate its chart.
+
+## Deployment checklist
+
+- Replace demo credentials and all example secrets; bind services privately behind TLS/reverse proxy.
+- Set explicit allowed frontend origins and secure cookie/token handling appropriate to the deployment.
+- Run migrations once; configure persistent backups and restore drills.
+- Add external alert delivery and operational metrics/log aggregation if required by the target environment.
+- Validate worker capacity, retention, rate limits, and endpoint ownership/authorization for the expected scale.
+- Run backend tests, frontend production build, Compose startup/readiness checks, and a full incident lifecycle smoke test.
+
+## Repository map
+
+- `frontend/`: React + TypeScript console, Docker build, Nginx proxy.
+- `backend/app/`: FastAPI routes, models, monitoring, incident engine, security and Celery worker.
+- `backend/migrations/`: Alembic schema history.
+- `backend/tests/`: backend unit tests.
+- `docker-compose.yml`: local multi-service stack.
+- `.env.example`: safe configuration template.
