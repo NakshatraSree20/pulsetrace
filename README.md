@@ -47,4 +47,4 @@ Use managed PostgreSQL and Redis, TLS, unique secrets, and a deployment-specific
 - [Formatted documentation (Word)](docs/PROJECT_DOCUMENTATION.docx)
 - [Project overview presentation](docs/PulseTrace_Project_Overview.pptx)
 
-The local demo capture showed a visible `[object Object]` warning banner in the dashboard. See the documentation for observed demo metrics and known limitations.
+Structured API error details are normalized to readable text in the console. See the documentation for observed demo metrics and known limitations.

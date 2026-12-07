@@ -52,7 +52,7 @@ The URL guard reduces SSRF risk by accepting HTTP(S), rejecting embedded credent
 
 ## Captured demo result and known UI issue
 
-The local dashboard showed one monitored endpoint, 100% observed availability, approximately 929 ms average response time, 42 checks, and no active incidents at capture time. The dashboard also rendered a visible `[object Object]` warning banner. This is a UI defect in the current build and should be fixed before presenting the screen as release-ready. The response-time panel indicated that it needs another health check to populate its chart.
+The local dashboard showed one monitored endpoint, 100% observed availability, approximately 929 ms average response time, 42 checks, and no active incidents at capture time. The initial capture displayed a visible `[object Object]` warning because the frontend rendered a structured API error as a string. API error details are now normalized into readable text; the response-time panel may need another health check to populate its chart.
 
 ## Deployment checklist
 
