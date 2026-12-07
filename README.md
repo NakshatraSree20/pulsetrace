@@ -2,6 +2,15 @@
 
 PulseTrace is an API reliability and incident intelligence platform. It checks monitored endpoints, stores latency and availability observations, detects threshold and baseline anomalies, correlates signals into incidents, and provides an auditable investigation summary.
 
+## Technology
+
+- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Recharts 2.15, Lucide
+- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
+- **Data:** PostgreSQL 16, SQLAlchemy 2.0, Alembic
+- **Workers:** Redis 7, Celery 5.4, Kombu
+- **Security and delivery:** JWT, Passlib/bcrypt, HTTPX, Docker Compose, Nginx
+- **Verification:** Pytest 8.3, TypeScript compiler, Vite production build
+
 ## Architecture
 
 ```text
@@ -10,14 +19,6 @@ React + TypeScript → FastAPI → PostgreSQL
                           └── Investigation engine (deterministic evidence summary; optional LLM-ready boundary)
 ```
 
-## Technology
-
-- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Recharts 2.15, Lucide
-- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
-- **Data:** PostgreSQL 16, SQLAlchemy 2.0, Alembic
-- **Workers:** Redis 7, Celery 5.4, Kombu
-- **Security and delivery:** JWT, Passlib/bcrypt, HTTPX, Docker Compose, Nginx
-
 ## What makes this implementation distinct
 
 PulseTrace links bounded health-check evidence to rolling latency detection, service/signal incident correlation, recovery events, and an evidence-based investigation path. Its optional LLM narrative has a deterministic fallback and does not claim root-cause certainty. This describes the project's implementation; it is not a claim that no comparable products exist.
@@ -25,6 +26,29 @@ PulseTrace links bounded health-check evidence to rolling latency detection, ser
 ## Captured demo result
 
 The latest screenshots supplied for the project show **1 monitored service**, **100% availability across the latest 50 checks**, **923.1 ms average response time**, and **0 active incidents** on the overview; the service table shows the monitored `https://httpbin.org/status/200` endpoint as operational at **907 ms** and **100% availability**. Values come from separate UI views/capture moments. The supplied overview has a blank response-time chart and a raw `[object Object]` banner, while the login image shows an expired access token. These captures verify the UI and observed values, not a clean or production-grade service guarantee. Screenshots are in [`docs/screenshots/`](docs/screenshots/).
+
+![PulseTrace overview result screenshot](docs/screenshots/02-overview-results.png)
+
+![PulseTrace service health screenshot](docs/screenshots/03-service-health.png)
+
+<details>
+<summary>View the remaining PulseTrace screenshots</summary>
+
+![Incident history](docs/screenshots/04-incidents.png)
+
+![Alert rules](docs/screenshots/05-alerts.png)
+
+![Settings and session](docs/screenshots/06-settings.png)
+
+![API health and authentication documentation](docs/screenshots/07-swagger-health-auth.png)
+
+![API services and metrics documentation](docs/screenshots/08-swagger-services-metrics.png)
+
+![API schema documentation](docs/screenshots/09-swagger-schemas.png)
+
+![Expired login session](docs/screenshots/01-login-session-expired.png)
+
+</details>
 
 ## Run locally
 
