@@ -52,7 +52,7 @@ The URL guard reduces SSRF risk by accepting HTTP(S), rejecting embedded credent
 
 ## Captured demo result and known UI issue
 
-The local dashboard showed one monitored endpoint, 100% observed availability, approximately 929 ms average response time, 42 checks, and no active incidents at capture time. The initial capture displayed a visible `[object Object]` warning because the frontend rendered a structured API error as a string. API error details are now normalized into readable text; the response-time panel may need another health check to populate its chart.
+The local dashboard showed one monitored endpoint, 100% observed availability, approximately 929 ms average response time, and no active incidents at the initial capture. That capture exposed a frontend/API field-name mismatch: the backend returns `service_id` and `service_name`, while the console expected `id` and `name`. The console now uses the API contract consistently and formats structured API errors as readable text, allowing the chart and service actions to use the real service identifier.
 
 ## Deployment checklist
 
