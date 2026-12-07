@@ -10,6 +10,22 @@ React + TypeScript → FastAPI → PostgreSQL
                           └── Investigation engine (deterministic evidence summary; optional LLM-ready boundary)
 ```
 
+## Technology
+
+- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Recharts 2.15, Lucide
+- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
+- **Data:** PostgreSQL 16, SQLAlchemy 2.0, Alembic
+- **Workers:** Redis 7, Celery 5.4, Kombu
+- **Security and delivery:** JWT, Passlib/bcrypt, HTTPX, Docker Compose, Nginx
+
+## What makes this implementation distinct
+
+PulseTrace links bounded health-check evidence to rolling latency detection, service/signal incident correlation, recovery events, and an evidence-based investigation path. Its optional LLM narrative has a deterministic fallback and does not claim root-cause certainty. This describes the project's implementation; it is not a claim that no comparable products exist.
+
+## Captured demo result
+
+At the refreshed local capture, the dashboard showed **1 monitored service**, **100% availability across the latest 50 checks**, **941.5 ms average response time**, **0 active incidents**, and a populated response-time history chart. These are demo observations rather than service-level guarantees.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env` and set a unique `JWT_SECRET` of at least 32 characters. A random temporary key is generated if none is set, so local sessions will be invalidated when the API restarts.
@@ -43,8 +59,8 @@ Use managed PostgreSQL and Redis, TLS, unique secrets, and a deployment-specific
 
 ## Project handoff
 
+- [Detailed project walkthrough (PowerPoint)](docs/PulseTrace_Detailed_Project_Overview.pptx)
 - [Detailed documentation (Markdown)](docs/PROJECT_DOCUMENTATION.md)
 - [Formatted documentation (Word)](docs/PROJECT_DOCUMENTATION.docx)
-- [Project overview presentation](docs/PulseTrace_Project_Overview.pptx)
 
-Structured API error details are normalized to readable text in the console. See the documentation for observed demo metrics and known limitations.
+Structured API error details are normalized to readable text in the console. The walkthrough and documentation include the observed demo metrics, architecture, implementation choices, verification record, and deployment boundaries.

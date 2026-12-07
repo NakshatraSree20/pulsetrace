@@ -12,3 +12,4 @@ venv/
 *.tsbuildinfo
 .coverage
 htmlcov/
+.presentation_build/
