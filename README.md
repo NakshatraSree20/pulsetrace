@@ -2,14 +2,20 @@
 
 PulseTrace is an API reliability and incident intelligence platform. It checks monitored endpoints, stores latency and availability observations, detects threshold and baseline anomalies, correlates signals into incidents, and provides an auditable investigation summary.
 
-## Technology
+## Technology stack
 
-- **Frontend:** React 18, TypeScript 5.7, Vite 6.4, Recharts 2.15, Lucide
-- **API:** Python 3.12, FastAPI 0.115, Uvicorn, Pydantic Settings
-- **Data:** PostgreSQL 16, SQLAlchemy 2.0, Alembic
-- **Workers:** Redis 7, Celery 5.4, Kombu
-- **Security and delivery:** JWT, Passlib/bcrypt, HTTPX, Docker Compose, Nginx
-- **Verification:** Pytest 8.3, TypeScript compiler, Vite production build
+> **React + TypeScript · FastAPI · PostgreSQL · Redis + Celery**
+
+![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![FastAPI 0.115](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Celery 5.4](https://img.shields.io/badge/Celery-5.4-37814A)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+**Frontend:** Vite 6.4, Recharts 2.15 and Lucide · **API:** Uvicorn and Pydantic Settings · **Data:** SQLAlchemy 2.0 and Alembic · **Security:** JWT and Passlib/bcrypt · **Delivery:** Nginx
 
 ## Architecture
 
@@ -23,9 +29,9 @@ React + TypeScript → FastAPI → PostgreSQL
 
 PulseTrace links bounded health-check evidence to rolling latency detection, service/signal incident correlation, recovery events, and an evidence-based investigation path. Its optional LLM narrative has a deterministic fallback and does not claim root-cause certainty. This describes the project's implementation; it is not a claim that no comparable products exist.
 
-## Captured demo result
+## Results
 
-The latest screenshots supplied for the project show **1 monitored service**, **100% availability across the latest 50 checks**, **923.1 ms average response time**, and **0 active incidents** on the overview; the service table shows the monitored `https://httpbin.org/status/200` endpoint as operational at **907 ms** and **100% availability**. Values come from separate UI views/capture moments. The supplied overview has a blank response-time chart and a raw `[object Object]` banner, while the login image shows an expired access token. These captures verify the UI and observed values, not a clean or production-grade service guarantee. Screenshots are in [`docs/screenshots/`](docs/screenshots/).
+The supplied screenshots show **1 monitored service**, **100% availability across the latest 50 checks**, **923.1 ms average response time**, and **0 active incidents** on the overview. The service table separately shows `https://httpbin.org/status/200` as operational at **907 ms** and **100% availability**. These are readings from different views and capture moments. The overview chart is blank and displays a raw `[object Object]` banner; the login image shows an expired access token. They document the current demo UI and readings, not a production guarantee. All supplied PulseTrace images are in [`docs/screenshots/`](docs/screenshots/).
 
 ![PulseTrace overview result screenshot](docs/screenshots/02-overview-results.png)
 
@@ -57,12 +63,6 @@ The latest screenshots supplied for the project show **1 monitored service**, **
 3. Open http://localhost:5173. API docs: http://localhost:8000/docs.
 
 The seeded demo account is `operator@example.com` / `PulseTrace-Demo-2026!`. Change or disable the demo account before exposing any deployment. New users can also register from the sign-in screen.
-
-## Verify
-
-Backend: `cd backend; python -m pytest`
-
-Frontend: `cd frontend; npm ci; npm run build`
 
 ## Production notes
 
