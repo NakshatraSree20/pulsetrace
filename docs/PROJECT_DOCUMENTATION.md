@@ -70,13 +70,13 @@ The URL guard reduces SSRF risk by accepting HTTP(S), rejecting embedded credent
 
 ## Captured demo result
 
-The refreshed local dashboard showed one monitored endpoint, 100% availability across the latest 50 checks, 941.5 ms average response time, no active incidents, and a populated history chart. The initial screenshot exposed a frontend/API field-name mismatch; the console now uses the API's `service_id` and `service_name` fields and formats structured API errors as readable text. Values describe the local demo capture, not a service-level guarantee.
+The latest screenshots supplied for the project show one monitored endpoint, 100% availability across the latest 50 checks, 923.1 ms average response time, and no active incidents on the overview. The service list separately shows `https://httpbin.org/status/200` as operational at 907 ms and 100% availability. These are distinct screen readings and capture moments. The overview chart is blank in the supplied image. Several supplied screens display a raw `[object Object]` error banner, and the sign-in screen displays an expired access token. The captures verify the visible UI and reported values; they do not establish a clean user session or a production service guarantee. The presentation embeds these images; source files are in [`screenshots/`](screenshots/).
 
 ## Verification record
 
 - Backend: **5 tests passed** in the containerized project runtime.
 - Frontend: `npm run build` completed with TypeScript checks and a Vite production bundle.
-- Compose: PostgreSQL and Redis reported healthy; the API readiness probe passed; the corrected dashboard loaded and rendered the monitored service and response-time chart.
+- Compose: PostgreSQL and Redis reported healthy and the API readiness probe passed in the earlier local verification. The latest supplied UI screenshots show the specific error and chart states described above; repeat a fresh end-to-end smoke test after fixing them.
 - Repository hygiene: the public Git tree was checked to confirm `.env`, `node_modules`, `__pycache__`, and generated build output are excluded.
 
 Repeat locally with `docker compose run --rm --no-deps -v <absolute-path-to-backend-tests>:/tmp/tests:ro api python -m pytest -p no:cacheprovider /tmp/tests`, then `cd frontend; npm ci; npm run build`.

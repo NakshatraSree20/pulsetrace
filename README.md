@@ -24,7 +24,7 @@ PulseTrace links bounded health-check evidence to rolling latency detection, ser
 
 ## Captured demo result
 
-At the refreshed local capture, the dashboard showed **1 monitored service**, **100% availability across the latest 50 checks**, **941.5 ms average response time**, **0 active incidents**, and a populated response-time history chart. These are demo observations rather than service-level guarantees.
+The latest screenshots supplied for the project show **1 monitored service**, **100% availability across the latest 50 checks**, **923.1 ms average response time**, and **0 active incidents** on the overview; the service table shows the monitored `https://httpbin.org/status/200` endpoint as operational at **907 ms** and **100% availability**. Values come from separate UI views/capture moments. The supplied overview has a blank response-time chart and a raw `[object Object]` banner, while the login image shows an expired access token. These captures verify the UI and observed values, not a clean or production-grade service guarantee. Screenshots are in [`docs/screenshots/`](docs/screenshots/).
 
 ## Run locally
 
@@ -59,8 +59,9 @@ Use managed PostgreSQL and Redis, TLS, unique secrets, and a deployment-specific
 
 ## Project handoff
 
-- [Detailed project walkthrough (PowerPoint)](docs/PulseTrace_Detailed_Project_Overview.pptx)
+- [Detailed project walkthrough with result screenshots (PowerPoint)](docs/PulseTrace_Detailed_Project_Overview.pptx)
+- [PulseTrace result screenshots](docs/screenshots/)
 - [Detailed documentation (Markdown)](docs/PROJECT_DOCUMENTATION.md)
 - [Formatted documentation (Word)](docs/PROJECT_DOCUMENTATION.docx)
 
-Structured API error details are normalized to readable text in the console. The walkthrough and documentation include the observed demo metrics, architecture, implementation choices, verification record, and deployment boundaries.
+The walkthrough includes the supplied result photos, the technology stack near the beginning, the project outline, implementation detail, and observed limitations. The UI captures indicate a raw API error banner that should be fixed before a clean live presentation.
